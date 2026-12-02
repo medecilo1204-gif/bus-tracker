@@ -82,7 +82,7 @@ CREATE TABLE users (
 
     role           VARCHAR(30) NOT NULL 
 
-                   CHECK (role IN ('dispatcher','operator_admin','transport_authority','commuter')), 
+                   CHECK (role IN ('dispatcher','operator_admin','transport_authority','commuter', 'driver')), 
 
     account_status VARCHAR(10) NOT NULL DEFAULT 'pending' 
 
@@ -101,6 +101,8 @@ CREATE TABLE users (
 CREATE TABLE drivers ( 
 
     driver_id       SERIAL PRIMARY KEY, 
+        
+    user_id  INT UNIQUE REFERENCES users(user_id),
 
     operator_id     INT NOT NULL REFERENCES bus_operators(operator_id), 
 
